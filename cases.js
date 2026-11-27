@@ -220,7 +220,7 @@ window.CASES = {
       "titulo_en": "SisGeral · general contact system, standardized logging",
       "curto_en": "SisGeral",
       "ferramentas_en": "HTML, CSS and JavaScript, no install; Node.js for tests",
-      "resumo_en": "A contact manager in a single HTML file: procedure catalog, compiled record, history with TXT export, calendar and a productivity panel. v3.29 (Nov 2026), fifty-plus iterations.",
+      "resumo_en": "A contact manager in a single HTML file: procedure catalog, compiled record, history with TXT export, calendar, a productivity panel and a step-by-step built into each procedure. v4.0 (Nov 2026), sixty-plus iterations.",
       "destaque_en": "Contact from 5–10 min to under 5",
       "titulo": "SisGeral · sistema geral de atendimento, registro padronizado",
       "curto": "SisGeral",
@@ -229,8 +229,11 @@ window.CASES = {
       ],
       "empresa": "Amil Dental",
       "ferramentas": "HTML, CSS e JavaScript, sem instalação; Node.js para testes",
-      "resumo": "Gerenciador de atendimento num arquivo HTML: catálogo de procedimentos, prontuário compilado, histórico com exportação em TXT, calendário e painel de produtividade. v3.29 (nov/2026), mais de cinquenta iterações.",
+      "resumo": "Gerenciador de atendimento num arquivo HTML: catálogo de procedimentos, prontuário compilado, histórico com exportação em TXT, calendário, painel de produtividade e o passo a passo de cada procedimento embutido. v4.0 (nov/2026), mais de sessenta iterações.",
       "destaque": "Atendimento de 5–10 min para menos de 5",
+      "apresentacao": "https://mmbrosium.github.io/apresentacao-sisgeral/",
+      "apresentacao_rotulo": "apresentação simplificada",
+      "apresentacao_rotulo_en": "simplified presentation",
       "capa": "00-capa.png"
     },
     {

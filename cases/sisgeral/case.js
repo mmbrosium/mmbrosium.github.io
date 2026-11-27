@@ -3,9 +3,9 @@ window.CASE_MD = window.CASE_MD || {};
 window.CASE_MD["sisgeral"] = `
 ## O que é
 
-O SisGeral é um gerenciador de atendimento de SAC que roda num arquivo HTML, sem instalar nada, dentro das regras de um ambiente corporativo que bloqueia instalação e integração. Nasceu de um problema simples: no cancelamento de plano, escrever o registro tomava metade do atendimento, e o registro é praticamente o mesmo em todo cancelamento. Está na versão 3.24, depois de mais de cinquenta iterações, e é o projeto mais ambicioso que já fiz.
+O SisGeral é um gerenciador de atendimento de SAC que roda num arquivo HTML, sem instalar nada, dentro das regras de um ambiente corporativo que bloqueia instalação e integração. Nasceu de um problema simples: no cancelamento de plano, escrever o registro tomava metade do atendimento, e o registro é praticamente o mesmo em todo cancelamento. Está na versão 4.0, depois de mais de sessenta iterações, e é o projeto mais ambicioso que já fiz.
 
-Seis abas: Novo Atendimento, Histórico & Arquivo, Calendário & Clima, Painel de Produtividade, ABC & VDN e Versões. As duas últimas são mais de consulta; as quatro primeiras são a rotina. Tema claro e escuro.
+As telas de rotina — Novo Atendimento, Histórico & Arquivo, Calendário & Clima e o Painel de Produtividade — e, em menus, a Consulta (ABC, VDN e o manual de Procedimentos, com o passo a passo de cada atendimento) e o Sistema (CataLog, Versões e a tela Sobre). Tema claro e escuro.
 
 ## Novo Atendimento
 
@@ -89,11 +89,13 @@ O grandioso painel. Filtros à esquerda (ano, mês, semana, dia, com atalhos "ho
 
 ![Horário × dia da semana, com o pico marcado](19-horario-dia.png)
 
-## ABC & VDN
+## Consulta e passo a passo
 
-Duas listas de consulta. O catálogo ABC são os procedimentos odontológicos com código e descrição (cirurgia, dentística, endodontia, periodontia, prótese, urgência). O diretório VDN são os ramais pra transferência: beneficiário dental, médico, reembolso, ação judicial, SAC, corretor, vendas, cada um com VDN, telefone e horário. Muito atendimento não é do setor (empresarial, PME, financeiro), e transferir certo é parte do trabalho.
+A aba de consulta, agora em modo texto — os artigos, o ABC e o VDN abrem como texto dentro do próprio app, com o link do SharePoint, sem depender de PDF pesado ao lado do sistema. O catálogo ABC são os procedimentos odontológicos com código e descrição (cirurgia, dentística, endodontia, periodontia, prótese, urgência). O diretório VDN são os ramais pra transferência: beneficiário dental, médico, reembolso, ação judicial, SAC, corretor, vendas, cada um com VDN, telefone e horário. Muito atendimento não é do setor (empresarial, PME, financeiro), e transferir certo é parte do trabalho.
 
 ![Catálogo ABC e diretório VDN, com busca e ordenação](20-abc-vdn.png)
+
+E o manual de **Procedimentos**: o passo a passo de cada atendimento — como fazer, como tabular no 360 (categoria, motivo, classificação e status), como registrar e o link da base de conhecimento. O mesmo passo a passo aparece no bloco de apoio quando se marca a macro no Novo Atendimento, na hora da ligação. É o que tira o "e agora?" do meio do atendimento.
 
 ## Cabeçalho, faixa e configurações
 
@@ -122,7 +124,8 @@ HTML, CSS e JavaScript puros, num arquivo que abre com duplo clique. Os dados fi
 - Registro de cancelamento de texto digitado pra um clique.
 - Atendimento de 5 a 10 minutos pra menos de 5.
 - Histórico próprio, exportável, com painel de produtividade sem depender de ninguém.
-- Mais de cinquenta iterações até a v3.24, com histórico de versões dentro do próprio sistema.
+- Passo a passo de cada procedimento embutido: como fazer, como tabular e como registrar, sem sair do sistema.
+- Mais de sessenta iterações até a v4.0, com histórico de versões dentro do próprio sistema.
 `;
 
 // English version (shown when the visitor picks EN-US).
@@ -130,9 +133,9 @@ window.CASE_MD_EN = window.CASE_MD_EN || {};
 window.CASE_MD_EN["sisgeral"] = `
 ## What it is
 
-SisGeral is a customer-service contact manager that runs in a single HTML file, with nothing to install, inside the rules of a corporate environment that blocks installs and integrations. It was born from a simple problem: on plan cancellations, writing the log took half the contact, and the log is practically the same in every cancellation. It is on version 3.24, after more than fifty iterations, and it is the most ambitious project I have built.
+SisGeral is a customer-service contact manager that runs in a single HTML file, with nothing to install, inside the rules of a corporate environment that blocks installs and integrations. It was born from a simple problem: on plan cancellations, writing the log took half the contact, and the log is practically the same in every cancellation. It is on version 4.0, after more than sixty iterations, and it is the most ambitious project I have built.
 
-Six tabs: New Contact, History & Archive, Calendar & Weather, Productivity Panel, ABC & VDN and Versions. The last two are reference; the first four are the routine. Light and dark theme.
+The routine screens — New Contact, History & Archive, Calendar & Weather and the Productivity Panel — and, in menus, Reference (ABC, VDN and the Procedures manual, with the step-by-step for each contact) and System (CataLog, Versions and the About screen). Light and dark theme.
 
 ## New Contact
 
@@ -216,11 +219,13 @@ The big one. Filters on the left (year, month, week, day, with "today" and "whol
 
 ![Hour × weekday, with the peak marked](19-horario-dia.png)
 
-## ABC & VDN
+## Reference and step-by-step
 
-Two reference lists. The ABC catalog is the dental procedures with code and description (surgery, restorative, endodontics, periodontics, prosthetics, urgent care). The VDN directory is the extensions for transfers: dental member, medical, reimbursement, legal, SAC, broker, sales, each with VDN, phone and hours. Many contacts are not for this team (corporate, SME, finance), and transferring correctly is part of the job.
+The reference tab, now in text mode — the articles, ABC and VDN open as text inside the app, with the SharePoint link, without depending on heavy PDFs next to the system. The ABC catalog is the dental procedures with code and description (surgery, restorative, endodontics, periodontics, prosthetics, urgent care). The VDN directory is the extensions for transfers: dental member, medical, reimbursement, legal, SAC, broker, sales, each with VDN, phone and hours. Many contacts are not for this team (corporate, SME, finance), and transferring correctly is part of the job.
 
 ![ABC catalog and VDN directory, with search and sorting](20-abc-vdn.png)
+
+And the **Procedures** manual: the step-by-step for each contact — how to do it, how to tag it in 360 (category, reason, classification and status), how to log it and the knowledge-base link. The same step-by-step shows in the support block when you tick the macro in New Contact, during the call. It takes the "what now?" out of the middle of the contact.
 
 ## Header, ticker and settings
 
@@ -249,5 +254,6 @@ Plain HTML, CSS and JavaScript, in a file that opens with a double click. Data l
 - Cancellation log from typed text to one click.
 - Contact from 5–10 minutes to under 5.
 - Own history, exportable, with a productivity panel that depends on no one.
-- More than fifty iterations up to v3.24, with the version history inside the system itself.
+- Step-by-step for each procedure built in: how to do it, how to tag it and how to log it, without leaving the system.
+- More than sixty iterations up to v4.0, with the version history inside the system itself.
 `;

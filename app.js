@@ -408,6 +408,8 @@
   if (c.ficticio) { const n = document.createElement("p"); n.className = "aviso-dados"; n.textContent = lang === "en" ? "Names and figures in the screenshots are fictional, generated to reproduce the structure of the real data." : "Nomes e números nas telas são fictícios, gerados pra reproduzir a estrutura dos dados reais."; $("c-destaque").insertAdjacentElement("afterend", n); }
   // Sistema com versão de teste: botão "abrir ao vivo" no cabeçalho (abre em demo.html, com faixa e volta)
   if (c.demo) { const a = document.createElement("a"); a.className = "ao-vivo"; a.href = `demo.html?app=${encodeURIComponent(c.id)}`; a.textContent = lang === "en" ? "Open live →" : "Abrir ao vivo →"; a.title = lang === "en" ? "Test version, opens inside the portfolio" : "Versão de teste, abre dentro do portfólio"; $("c-destaque").insertAdjacentElement("afterend", a); }
+  // Apresentação à parte (ex.: SisGeral → apresentação simplificada dos gerentes), abre em nova aba
+  if (c.apresentacao) { const a = document.createElement("a"); a.className = "ao-vivo apresentacao-link"; a.href = c.apresentacao; a.target = "_blank"; a.rel = "noopener"; a.textContent = (lang === "en" ? (c.apresentacao_rotulo_en || "simplified presentation") : (c.apresentacao_rotulo || "apresentação simplificada")) + " ↗"; $("c-destaque").insertAdjacentElement("afterend", a); }
   if ($("c-capa") && c.capa) { $("c-capa").src = `cases/${encodeURIComponent(c.id)}/${c.capa}`; $("c-capa").hidden = false; }
 
   // O texto do case vem de cases/<id>/case.js (Markdown dentro de um script, pra funcionar aberto local).
