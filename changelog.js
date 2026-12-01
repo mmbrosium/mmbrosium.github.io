@@ -2,6 +2,17 @@
 // Cada item: versao, data (AAAA-MM-DD), itens (PT) e itens_en (EN). Edite à vontade.
 window.CHANGELOG = [
   {
+    versao: "1.18", data: "2026-12-01",
+    itens: [
+      "Projeto pessoal novo: GatoLand, roleta de stickers de gato com energia, ração e coleção por raridade. Abre ao vivo e tem link pro repositório.",
+      "Currículo em PT refeito em coluna única, com o histórico alinhado à carteira, Itapema corrigido e referências sem nome."
+    ],
+    itens_en: [
+      "New personal project: GatoLand, a cat sticker gacha with energy, kibble and a rarity collection. Opens live and links to the repository.",
+      "PT résumé rebuilt in a single column, history aligned with the work card, Itapema corrected and references unnamed."
+    ]
+  },
+  {
     versao: "1.17", data: "2026-11-10",
     itens: ["Case novo em Planilhas: Caixa Zen, o fechamento de caixa de uma rede de restaurantes (2023) e o primeiro script de automação. Planilha reconstruída com dados fictícios, disponível pra baixar, e o script em Apps Script. Pontos explicados nas sete telas. O Sobre e a referência do Eduardo Hauck apontam pra ele."],
     itens_en: ["New case under Spreadsheets: Caixa Zen, a restaurant chain's cash closing (2023) and the first automation script. Spreadsheet rebuilt with fictional data, available for download, plus the Apps Script. Explained points on all seven screens. About and Eduardo Hauck's reference now point to it."]

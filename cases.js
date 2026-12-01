@@ -299,6 +299,28 @@ window.CASES = {
       "destaque_en": "Three games, zero libraries",
       "capa": "01-velha.png",
       "demo": "demos/gamecenter/index.html"
+    },
+    {
+      "id": "gatoland",
+      "periodo": "nov/2026",
+      "grupo": "Projetos pessoais", "grupo_en": "Personal projects",
+      "nome": "GatoLand",
+      "nome_en": "GatoLand",
+      "titulo": "GatoLand · roleta de stickers de gato com coleção por raridade",
+      "titulo_en": "GatoLand · cat sticker gacha with a rarity collection",
+      "curto": "GatoLand",
+      "curto_en": "GatoLand",
+      "categorias": ["sistemas"],
+      "empresa": "Projeto pessoal",
+      "ferramentas": "HTML, CSS e JavaScript, sem framework",
+      "ferramentas_en": "HTML, CSS and JavaScript, no framework",
+      "resumo": "Gira a roleta, ganha um gato, monta a GatoPédia. Energia que regenera com o tempo, ração que vem das repetidas e vira energia, quatro raridades com chance calibrável. Feito pra descansar a cabeça depois de um mês de SisGeral.",
+      "resumo_en": "Spin the wheel, win a cat, build the GatoPédia. Energy that regenerates over time, kibble from duplicates that turns back into energy, four rarities with tunable odds. Made to rest the head after a month of SisGeral.",
+      "destaque": "16 gatos, 4 raridades, zero bibliotecas",
+      "destaque_en": "16 cats, 4 rarities, zero libraries",
+      "capa": "00-capa.png",
+      "demo": "https://mmbrosium.github.io/gatoland/",
+      "repo": "https://github.com/mmbrosium/gatoland"
     }
   ]
 };
