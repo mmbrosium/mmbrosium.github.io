@@ -2,6 +2,15 @@
 // Cada item: versao, data (AAAA-MM-DD), itens (PT) e itens_en (EN). Edite à vontade.
 window.CHANGELOG = [
   {
+    versao: "1.19", data: "2026-12-11",
+    itens: [
+      "Case Ônibus Curitiba refeito: o app virou localizador de rotas de A a B pra cidade inteira (RAPTOR no navegador, tempos da tabela da URBS), com ponto de encontro entre amigos, layout de PC, instalação como app e horários atualizados sozinhos. Sete telas novas e capa nova."
+    ],
+    itens_en: [
+      "Ônibus Curitiba case rewritten: the app became an A to B route finder for the whole city (RAPTOR in the browser, URBS timetable times), with a meeting point for friends, a PC layout, install as an app and self-updating timetables. Seven new screens and a new cover."
+    ]
+  },
+  {
     versao: "1.18", data: "2026-12-01",
     itens: [
       "Projeto pessoal novo: GatoLand, roleta de stickers de gato com energia, ração e coleção por raridade. Abre ao vivo e tem link pro repositório.",
