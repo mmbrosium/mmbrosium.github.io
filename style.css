@@ -384,8 +384,6 @@ body.leaving .orn { animation: none; opacity: 0; transition: opacity .24s ease; 
 
 /* v1.20: resultado à vista no card, selo de dashboard, resumo em três linhas no case, celular */
 .case .dv { display: block; margin-top: 6px; font-size: .84rem; color: var(--c); letter-spacing: .01em; }
-.case .tag-dash { display: inline-block; margin-left: 8px; font-family: var(--font-body, inherit); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--dashboards); border: 1px solid color-mix(in srgb, var(--dashboards) 50%, transparent); padding: 0 6px; vertical-align: 2px; font-weight: 400; }
-.case .go-dash { margin-left: 14px; color: var(--dashboards); }
 .tldr { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: -8px 0 26px; padding: 14px 18px; background: var(--panel-2, #111); border: 1px solid var(--line); max-width: 860px; }
 .tldr dt { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c); padding-top: 3px; }
 .tldr dd { margin: 0; }
@@ -400,3 +398,5 @@ body.leaving .orn { animation: none; opacity: 0; transition: opacity .24s ease; 
   .hero .cargo { font-size: .8rem; }
 }
 @media (max-width: 520px) { .topnav a { padding: 6px 7px; letter-spacing: .05em; font-size: .76rem; } .topnav a.nav-ico { margin-right: 2px; } }
+/* "Comece por aqui" não passa por baixo da foto */
+@media (min-width: 861px) { .hero .start { max-width: calc(100% - 300px); } }

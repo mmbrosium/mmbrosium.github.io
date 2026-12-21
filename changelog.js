@@ -5,15 +5,15 @@ window.CHANGELOG = [
     versao: "1.20", data: "2026-12-21",
     itens: [
       "Página inicial mais direta: cada card mostra o resultado (o número de antes e depois) sem precisar abrir, e o nome diz o que o case é; o nome-código fica pequeno embaixo.",
-      "Planilhas e Dashboards viraram uma coluna só, sem cards repetidos. O case que tem dashboard ganha o selo \"+ dashboard vivo\" e um botão que abre o painel direto.",
       "Todo case abre com um resumo de três linhas: problema, o que fiz e resultado.",
-      "Celular: menu do topo cabe na tela, foto menor ao lado do nome, botão de som escondido (no celular não tem passar o mouse)."
+      "Celular: foto menor ao lado do nome, menu do topo mais compacto, botão de som escondido (no celular não tem passar o mouse).",
+      "PC: os atalhos de \"Comece por aqui\" não passam mais por baixo da foto em telas médias."
     ],
     itens_en: [
       "A more direct home page: each card shows the result (the before and after number) without opening it, and the name says what the case is; the codename sits small below.",
-      "Spreadsheets and Dashboards became a single column, with no repeated cards. A case with a dashboard gets a \"+ live dashboard\" badge and a button that opens the panel directly.",
       "Every case opens with a three-line summary: problem, what I did and result.",
-      "Phone: the top menu fits on screen, a smaller photo next to the name, the sound button hidden (phones have no hover)."
+      "Phone: a smaller photo next to the name, a more compact top menu, the sound button hidden (phones have no hover).",
+      "PC: the \"Start here\" shortcuts no longer slide under the photo on medium screens."
     ]
   },
   {
