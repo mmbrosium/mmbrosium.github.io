@@ -37,11 +37,10 @@ resultado no navegador.
 | SisGeral | `mmbrosium/sisgeral` + `mmbrosium/apresentacao-sisgeral` | |
 
 ## Onde paramos (21/12/2026)
-- **PR #3** aberto com tudo abaixo, esperando o merge do dono (o site só muda depois):
+- **PR #3** aprovado e no ar em 21/12 (v1.19 e v1.20). **PR #4** aberto com o que veio depois: volta às três colunas, foto sem cobrir os atalhos e estas notas.
   - v1.19: case do Ônibus refeito pra v0.17 (7 telas novas, capa nova); case novo do DSPD.
   - v1.20: card com nome descritivo e resultado à vista; resumo de três linhas nos 13 cases;
-    celular (menu cabe, foto menor ao lado do nome, som escondido); PC: atalhos "Comece por
-    aqui" não passam mais por baixo da foto.
+    celular (foto menor ao lado do nome, menu compacto que rola pro lado, som escondido).
 - Avaliação franca feita em 21/12 (resumo): forte pra melhoria contínua; pra dados falta
   SQL/Power BI/Python à mostra; pra dev o risco é a entrevista técnica (saber explicar o
   código). Guia de estudo do código do Ônibus entregue ao dono (fora do repositório).
