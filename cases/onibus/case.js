@@ -3,110 +3,146 @@ window.CASE_MD = window.CASE_MD || {};
 window.CASE_MD["onibus"] = `
 ## O que é
 
-Um app de celular pra uma pergunta só: a que horas sai o próximo ônibus do seu trajeto. Você informa casa e trabalho, e ele monta Ida e Volta com a baldeação no terminal, o aviso de que dá pra ir com uma passagem só, o trecho a pé até o ponto e o mapa das linhas que entram no caminho. Além do trajeto, a busca em todas as 309 linhas da cidade, por número ou nome. Versão atual: 0.13.
+Um localizador de rotas de ônibus pra Curitiba inteira: você diz de onde sai e pra onde vai, e o app lista as combinações de linhas com horário de saída, baldeação, tempo a pé e chegada estimada. O foco é o que os apps genéricos fazem mal: **menos caminhada e menos espera no terminal**. Gratuito, sem anúncio, sem cadastro, e instala no celular como app.
 
-É um projeto próprio, em evolução contínua. Nasceu de uma irritação de todo dia: o app oficial responde a tudo, menos à pergunta de quem já sabe o caminho e só quer o horário. [Está no ar](https://mmbrosium.github.io/onibus-curitiba/), em uso, e o [código é público](https://github.com/mmbrosium/onibus-curitiba).
+Começou como "meu trajeto casa–trabalho", com o horário de uma linha só no código. Em seis semanas virou um roteador de verdade, rodando inteiro no navegador. É um projeto próprio, em evolução contínua: [está no ar](https://mmbrosium.github.io/onibus-curitiba/), em uso, e o [código é público](https://github.com/mmbrosium/onibus-curitiba) (GPLv3).
 
-![O mapa do trajeto, com o troncal em vermelho e as alimentadoras em laranja. O trecho que você usa é linha cheia; o resto do percurso, pontilhado](01-mapa.png)
+![As rotas de um terminal a outro. Selos marcam a mais rápida e a de menos caminhada; cada cartão diz quando sair, onde esperar e quantas passagens](01-rotas.png)
 
 ## Resultado
 
-- Horários reais da cidade num app que abre em dois segundos no celular, sem instalar nada.
-- O feed oficial tem 78 MB. O que o app carrega são três JSONs que somam 55 KB.
-- Ida e Volta calculadas a partir da hora que você sai: estimativa de chegada no tubo, no terminal e em casa.
-- Evoluiu rápido: treze versões em quatro semanas, do protótipo com o horário fixo no código até o layout de mapa em tela cheia — cada passo registrado no changelog.
+- Rota de A a B em toda a rede da URBS: 310 linhas, 7.248 paradas, 185 terminais e tubos. Calculada no próprio celular, sem servidor.
+- O app compara sempre todas as distâncias a pé (de 300 m a 1,5 km) e marca **Mais rápida**, **Menos caminhada** e **Menos baldeações**. A preferência só muda a ordem.
+- Os tempos vêm da tabela da própria URBS, não de média genérica: entre os pontos de regulação, o tempo de tabela da hora do dia; no resto, a velocidade medida da mesma categoria de linha.
+- Instala como app (PWA) no celular e no PC e funciona sem internet, com os horários guardados.
+- Os horários se atualizam sozinhos: duas vezes por semana um robô baixa o feed oficial, regera os dados só se algo mudou, testa o roteador e publica.
+- Dezessete versões em seis semanas, cada uma registrada no changelog.
 
 ## Como funciona
 
-O dado é o GTFS da URBS, mantido pela comunidade a partir dos dados abertos do C3SL/UFPR. Pesado demais pra um celular ler. Então o trabalho se divide em dois lados:
+O dado é o GTFS da URBS, publicado pela comunidade a partir dos dados abertos do C3SL/UFPR. Pesado demais pra um celular ler. O trabalho se divide em dois lados:
 
-- **No computador**, três extratores em Python leem o GTFS e produzem os arquivos pequenos: a lista das 309 linhas, os horários do trajeto e o traçado das rotas no mapa.
-- **No celular**, o app só lê esses arquivos. Nenhum horário está escrito no código: atualizou o feed, rodam os extratores de novo, e o app passa a mostrar o horário novo.
+- **No computador (ou no GitHub Actions)**, um extrator em Python lê o GTFS e gera arquivos enxutos: a rede (paradas, estações, linhas e percursos com o modelo de tempo), os horários por tipo de dia e o traçado de cada linha, carregado só quando aparece no mapa.
+- **No celular**, o app só lê esses arquivos. Nenhum horário está escrito no código: mudou o feed, roda o extrator de novo, e o app passa a mostrar o horário novo.
 
-Essa separação foi a "virada da fiação" da versão 0.4, e é o mesmo princípio dos outros cases: entrada, cálculo e visualização em lugares diferentes. Mudou a regra, muda num lugar só.
+Essa separação vem da versão 0.4 e é o mesmo princípio dos outros cases: entrada, cálculo e visualização em lugares diferentes. Mudou a regra, muda num lugar só.
 
-![A Volta: sai do trabalho às 00:20, a pé até o tubo, troncal até o terminal, baldeia com uma passagem, alimentadora pra casa](02-volta.png)
+**Uma descoberta no dado.** O GTFS da URBS não diz quanto tempo o ônibus leva entre um ponto e outro: cada ponto de regulação vira uma "viagem" própria. Linhas com dois ou mais pontos no mesmo sentido (a 203, por exemplo) entregam então o tempo de tabela entre terminais, hora a hora. Isso virou o modelo de tempo: o trecho com tabela usa a tabela; o resto é estimado pela distância do traçado e marcado com ~.
 
-![A Ida, com as três alimentadoras que servem e a troncal sentido centro](03-ida.png)
+![O detalhe da rota: o mapa com o traçado real das linhas e o painel que desliza de baixo](02-detalhe.png)
 
-## A tela
+![O passo a passo: ligeirinho até o tubo, caminhada até o outro tubo, expresso até o terminal. "Pega a que vier" lista as outras linhas que fazem o mesmo trecho](03-passo-a-passo.png)
 
-Desde a 0.12 o app é uma tela só, no desenho de app de mapa: o mapa ocupa tudo, o trajeto passo a passo é um painel que desliza de baixo, e no topo fica a pílula Casa ⇄ Trabalho. Nada aparece antes de os dois endereços estarem preenchidos; a busca é restrita a Curitiba e prefere o resultado com número da casa. O endereço fica só no navegador de quem usa.
+## O roteador
 
-Sobre o mapa, três coisas que o celular precisa: o trecho a pé da sua posição até o ponto de embarque, em azul pontilhado, com o tempo estimado a 5 km/h; setas de sentido sobre o trecho usado, que invertem quando você troca de Ida pra Volta; e um botão de legenda no canto, em vez de legenda fixa roubando tela.
+O cálculo é o RAPTOR, o algoritmo de rota por rodadas que os planejadores de transporte usam: cada rodada acrescenta um ônibus (até três), e o app guarda a melhor chegada em cada parada. Roda uma vez pra cada raio de caminhada e junta tudo num custo que pesa caminhada, espera e baldeação. O resultado são poucas opções, diferentes de verdade entre si, cada uma com o motivo de estar ali.
 
-## O mapa
+Detalhes que vieram do uso:
 
-Leaflet embutido no repositório, sem depender de CDN, sobre o OpenStreetMap. Cada linha é desenhada em duas partes: o trecho que você usa em linha cheia e o resto do percurso em pontilhado. Os traçados vêm dos shapes do GTFS, casados a cada linha por proximidade, então a linha segue a rua em vez de cortar quarteirão. Contorno branco em cada traçado, técnica de mapa de metrô, pra separar uma linha da outra. Tocar na linha abre uma gaveta com número, nome, tipo e sentido.
+- **Pega a que vier**: quando outra linha faz o mesmo trecho em tempo parecido, ela aparece junto, em vez de esperar a linha "certa".
+- **Uma passagem ou duas**: a troca dentro de terminal ou tubo é integrada; a troca na rua avisa "nova passagem".
+- **A mesma linha partida em dois percursos** (a 250 na Estação Central, por exemplo) é emendada numa viagem só.
 
-![Todas as linhas, 309, em ordem alfabética](04-linhas.png)
+Na tela larga, o passo a passo fica à esquerda e o mapa grande à direita.
 
-![Busca por número: 203, Santa Cândida / Capão Raso](05-busca.png)
+![No PC: o passo a passo à esquerda e o mapa à direita](04-pc.png)
 
-## O que faltou
+## Ponto de encontro
 
-- **Roteador.** Casa e trabalho marcam o pino e definem o trecho a pé, mas as linhas ainda são as do trajeto fixo. O próximo passo é calcular quais linhas e pontos a partir dos dois endereços.
-- **Horários da Ida direto da URBS.** O extrator da tabela já existe (lê a "fita" do site da URBS); falta a chave de acesso pra ligar.
-- **Consolidado**: ida e volta num resumo só.
-- **Tempo real**, com o GPS dos ônibus, e as linhas metropolitanas. Dependem de dado que ainda não existe aberto.
+A aba Encontro responde a outra pergunta: onde marcar com os amigos pra ninguém atravessar a cidade sozinho. Cada um coloca de onde sai, de duas a seis pessoas. O app roda o roteador a partir de cada pessoa, sem destino, e cruza as chegadas em todas as paradas. O lugar escolhido é o que deixa **a viagem mais longa do grupo a menor possível**; no empate, a menor soma, e estação ganha de ponto de rua. Mostra quatro opções afastadas entre si, com o tempo e as linhas de cada um, um botão pra mandar o resumo pro grupo e "O que tem perto" (cafés, bares e restaurantes do OpenStreetMap).
+
+![Três pessoas, três bairros: os lugares mais justos pra todo mundo](05-encontro.png)
+
+![O ponto escolhido no mapa, com a rota de cada pessoa até lá](06-encontro-detalhe.png)
+
+## Linhas
+
+Busca por número ou nome em todas as linhas, com o traçado no mapa, as saídas do dia de cada terminal e a lista de paradas com horário.
+
+![A 203 (Santa Cândida / Capão Raso): traçado e saídas de hoje](07-linha.png)
+
+## O que falta
+
+- **Caminho a pé rua a rua.** Hoje a caminhada é estimada em linha reta, com um fator de correção.
+- **Região metropolitana** (linhas da AMEP, cartão Metrocard), que não têm GTFS aberto. Os pedidos de dados já foram escritos, em tom de parceria, com o texto da Lei de Acesso à Informação como plano B.
+- **Histórico de GPS** dos ônibus (dado aberto, diário) pra trocar a estimativa por tempo medido, faixa a faixa de horário.
+- **Tempo real**, quando a credencial da URBS chegar.
 
 ## Como foi feito
 
-HTML, CSS e JavaScript sem framework, separados em arquivos. Python pros extratores. Serve pelo GitHub Pages porque o navegador bloqueia a leitura dos JSONs quando o arquivo é aberto solto. Localização do usuário pelo GPS do navegador, com permissão. Endereços de casa e trabalho ficam só no navegador de quem usa.
+HTML, CSS e JavaScript sem framework, separados em arquivos. Python pro extrator. Leaflet embutido no repositório, sobre o OpenStreetMap. Um teste do roteador em Node roda a cada atualização automática dos dados. Endereços, favoritos e pessoas do Encontro ficam só no navegador de quem usa. Apoio voluntário por PIX (QR e copia-e-cola gerados no aparelho), que só libera enfeites: temas de cor, nunca vantagem de uso.
 `;
 
 window.CASE_MD_EN = window.CASE_MD_EN || {};
 window.CASE_MD_EN["onibus"] = `
 ## What it is
 
-A phone app for a single question: what time is the next bus on your route. You enter home and work, and it builds the outbound and return trips with the transfer at the terminal, the notice that a single fare covers it, the walk to the stop and a map of the lines on the way. Beyond the route, a search across all 309 lines in the city, by number or name. Current version: 0.13.
+A bus route finder for all of Curitiba: you say where you leave from and where you are going, and the app lists the line combinations with departure time, transfers, walking time and estimated arrival. The focus is what generic apps do poorly: **less walking and less waiting at the terminal**. Free, no ads, no sign-up, and it installs on the phone as an app.
 
-It is an own project, in continuous evolution. It came from a daily annoyance: the official app answers everything except the question of someone who already knows the way and only wants the time. It is [live](https://mmbrosium.github.io/onibus-curitiba/), in use, and the [code is public](https://github.com/mmbrosium/onibus-curitiba).
+It started as "my home–work route", with a single line's timetable in the code. In six weeks it became a real router, running entirely in the browser. It is an own project, in continuous evolution: it is [live](https://mmbrosium.github.io/onibus-curitiba/), in use, and the [code is public](https://github.com/mmbrosium/onibus-curitiba) (GPLv3).
 
-![The route map, trunk line in red and feeders in orange. The stretch you use is solid; the rest of the route, dotted](01-mapa.png)
+![Routes from one terminal to another. Badges mark the fastest and the least walking; each card says when to leave, where to wait and how many fares](01-rotas.png)
 
 ## Result
 
-- The city's real timetables in an app that opens in two seconds on a phone, nothing to install.
-- The official feed is 78 MB. What the app loads is three JSONs adding up to 55 KB.
-- Outbound and return computed from the time you leave: estimated arrival at the tube stop, the terminal and home.
-- It evolved fast: thirteen versions in four weeks, from the prototype with hardcoded timetables to the full-screen map layout — each step recorded in the changelog.
+- A to B routing across the whole URBS network: 310 lines, 7,248 stops, 185 terminals and tube stations. Computed on the phone itself, no server.
+- The app always compares every walking distance (300 m to 1.5 km) and marks **Fastest**, **Least walking** and **Fewest transfers**. The preference only changes the order.
+- Times come from URBS's own timetable, not a generic average: between timing points, the scheduled time for that hour of the day; elsewhere, the measured speed of the same line category.
+- Installs as an app (PWA) on phone and PC and works offline with the stored timetables.
+- Timetables update themselves: twice a week a bot downloads the official feed, regenerates the data only if something changed, tests the router and publishes.
+- Seventeen versions in six weeks, each recorded in the changelog.
 
 ## How it works
 
-The data is URBS's GTFS, maintained by the community from C3SL/UFPR open data. Too heavy for a phone to read. So the work splits in two:
+The data is URBS's GTFS, published by the community from C3SL/UFPR open data. Too heavy for a phone to read. The work splits in two:
 
-- **On the computer**, three Python extractors read the GTFS and produce the small files: the list of 309 lines, the route timetables and the shapes for the map.
-- **On the phone**, the app only reads those files. No timetable is written in the code: when the feed updates, the extractors run again and the app shows the new times.
+- **On the computer (or in GitHub Actions)**, a Python extractor reads the GTFS and produces lean files: the network (stops, stations, lines and patterns with the time model), timetables per day type and each line's shape, loaded only when it shows on the map.
+- **On the phone**, the app only reads those files. No timetable is written in the code: when the feed changes, the extractor runs again and the app shows the new times.
 
-That split was the "rewiring" of version 0.4, and it is the same principle as the other cases: input, calculation and display in different places. When the rule changes, it changes in one place.
+That split dates from version 0.4 and is the same principle as the other cases: input, calculation and display in different places. When the rule changes, it changes in one place.
 
-![Return: leaving work at 00:20, walk to the tube stop, trunk line to the terminal, single-fare transfer, feeder home](02-volta.png)
+**A finding in the data.** URBS's GTFS does not say how long a bus takes between stops: each timing point becomes a "trip" of its own. Lines with two or more timing points in the same direction (the 203, for instance) therefore yield the scheduled time between terminals, hour by hour. That became the time model: the stretch with a timetable uses the timetable; the rest is estimated from the shape's distance and marked with ~.
 
-![Outbound, with the three feeders that serve and the trunk line towards downtown](03-ida.png)
+![Route detail: the map with the lines' real shapes and the sheet that slides up from the bottom](02-detalhe.png)
 
-## The screen
+![Step by step: express bus to the tube station, walk to the next tube, trunk line to the terminal. "Take whichever comes" lists other lines that do the same stretch](03-passo-a-passo.png)
 
-Since 0.12 the app is a single screen, laid out like a maps app: the map fills everything, the step-by-step route is a sheet that slides up from the bottom, and the Home ⇄ Work pill sits on top. Nothing shows until both addresses are filled in; the search is restricted to Curitiba and prefers the result with a house number. The address stays only in the user's browser.
+## The router
 
-On the map, three things a phone needs: the walking stretch from your position to the boarding stop, dotted blue, with an estimate at 5 km/h; direction arrows over the stretch you use, which flip when you switch from outbound to return; and a legend button in the corner instead of a fixed legend eating the screen.
+The calculation is RAPTOR, the round-based routing algorithm transit planners use: each round adds one bus (up to three), and the app keeps the best arrival at every stop. It runs once per walking radius and merges everything into a cost that weighs walking, waiting and transfers. The result is a few options, genuinely different from each other, each with the reason it is there.
 
-## The map
+Details that came from use:
 
-Leaflet bundled in the repository, no CDN, over OpenStreetMap. Each line is drawn in two parts: the stretch you use solid and the rest of the route dotted. Shapes come from the GTFS, matched to each line by proximity, so the line follows the street instead of cutting through blocks. A white outline on each line, the subway-map technique, keeps one line apart from the next. Tapping a line opens a drawer with number, name, type and direction.
+- **Take whichever comes**: when another line does the same stretch in similar time, it shows alongside, instead of waiting for the "right" line.
+- **One fare or two**: a transfer inside a terminal or tube station is integrated; a transfer on the street warns "new fare".
+- **The same line split into two patterns** (the 250 at Estação Central, for instance) is stitched back into a single ride.
 
-![All 309 lines, alphabetical](04-linhas.png)
+On a wide screen, the step by step sits on the left and the large map on the right.
 
-![Search by number: 203, Santa Cândida / Capão Raso](05-busca.png)
+![On PC: step by step on the left, map on the right](04-pc.png)
 
-## What was left
+## Meeting point
 
-- **Router.** Home and work place the pin and define the walk, but the lines are still the fixed route's. The next step is computing which lines and stops from the two addresses.
-- **Outbound timetables straight from URBS.** The table parser already exists (it reads the "tape" from the URBS site); the access key is missing to switch it on.
-- **Consolidated view**: outbound and return in a single summary.
-- **Real time**, with the buses' GPS, and metropolitan lines. Both depend on data that is not open yet.
+The Meeting tab answers another question: where to meet friends so nobody crosses the city alone. Each person enters where they leave from, two to six people. The app runs the router from each person, with no destination, and crosses the arrivals at every stop. The chosen place is the one that makes **the group's longest trip as short as possible**; on a tie, the smallest sum, and a station beats a street stop. It shows four options spread apart, with each person's time and lines, a button to send the summary to the group and "What's nearby" (cafés, bars and restaurants from OpenStreetMap).
+
+![Three people, three neighborhoods: the fairest places for everyone](05-encontro.png)
+
+![The chosen spot on the map, with each person's route there](06-encontro-detalhe.png)
+
+## Lines
+
+Search by number or name across all lines, with the shape on the map, the day's departures from each terminal and the stop list with times.
+
+![The 203 (Santa Cândida / Capão Raso): shape and today's departures](07-linha.png)
+
+## What is left
+
+- **Street-by-street walking.** Walking is estimated in a straight line today, with a correction factor.
+- **Metropolitan region** (AMEP lines, Metrocard), which has no open GTFS. The data requests are written, in a partnership tone, with the Access to Information Act text as plan B.
+- **Bus GPS history** (open, daily data) to replace the estimate with measured time, by time band.
+- **Real time**, once the URBS credential arrives.
 
 ## How it was built
 
-HTML, CSS and JavaScript without a framework, in separate files. Python for the extractors. Served by GitHub Pages because the browser blocks reading the JSONs when the file is opened directly. User location through the browser's GPS, with permission. Home and work addresses stay only in the user's browser.
+HTML, CSS and JavaScript without a framework, in separate files. Python for the extractor. Leaflet bundled in the repository, over OpenStreetMap. A router test in Node runs on every automatic data update. Addresses, favorites and Meeting people stay only in the user's browser. Voluntary support via PIX (QR and copy-paste code generated on the device), which unlocks only cosmetics: color themes, never a usage advantage.
 `;

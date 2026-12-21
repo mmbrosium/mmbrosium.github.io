@@ -2,6 +2,32 @@
 // Cada item: versao, data (AAAA-MM-DD), itens (PT) e itens_en (EN). Edite à vontade.
 window.CHANGELOG = [
   {
+    versao: "1.20", data: "2026-12-21",
+    itens: [
+      "Página inicial mais direta: cada card mostra o resultado (o número de antes e depois) sem precisar abrir, e o nome diz o que o case é; o nome-código fica pequeno embaixo.",
+      "Planilhas e Dashboards viraram uma coluna só, sem cards repetidos. O case que tem dashboard ganha o selo \"+ dashboard vivo\" e um botão que abre o painel direto.",
+      "Todo case abre com um resumo de três linhas: problema, o que fiz e resultado.",
+      "Celular: menu do topo cabe na tela, foto menor ao lado do nome, botão de som escondido (no celular não tem passar o mouse)."
+    ],
+    itens_en: [
+      "A more direct home page: each card shows the result (the before and after number) without opening it, and the name says what the case is; the codename sits small below.",
+      "Spreadsheets and Dashboards became a single column, with no repeated cards. A case with a dashboard gets a \"+ live dashboard\" badge and a button that opens the panel directly.",
+      "Every case opens with a three-line summary: problem, what I did and result.",
+      "Phone: the top menu fits on screen, a smaller photo next to the name, the sound button hidden (phones have no hover)."
+    ]
+  },
+  {
+    versao: "1.19", data: "2026-12-11",
+    itens: [
+      "Case Ônibus Curitiba refeito: o app virou localizador de rotas de A a B pra cidade inteira (RAPTOR no navegador, tempos da tabela da URBS), com ponto de encontro entre amigos, layout de PC, instalação como app e horários atualizados sozinhos. Sete telas novas e capa nova.",
+      "Case novo em Sistemas: DSPD (Dread & Starvation Pixel Dungeon), mod de sobrevivência do Shattered Pixel Dungeon com fome, sede, sono, sanidade, luz e escuridão. Link pro APK e pro repositório."
+    ],
+    itens_en: [
+      "Ônibus Curitiba case rewritten: the app became an A to B route finder for the whole city (RAPTOR in the browser, URBS timetable times), with a meeting point for friends, a PC layout, install as an app and self-updating timetables. Seven new screens and a new cover.",
+      "New case under Systems: DSPD (Dread & Starvation Pixel Dungeon), a survival mod of Shattered Pixel Dungeon with hunger, thirst, sleep, sanity, light and darkness. Links to the APK and the repository."
+    ]
+  },
+  {
     versao: "1.18", data: "2026-12-01",
     itens: [
       "Projeto pessoal novo: GatoLand, roleta de stickers de gato com energia, ração e coleção por raridade. Abre ao vivo e tem link pro repositório.",
