@@ -60,6 +60,10 @@ Link direto para uma seção: [mmbrosium.github.io/case.html?c=psat#dashboard](h
    }
    ```
 
+   `card` / `card_en` é o nome que aparece no card da página inicial, dizendo o que o case é (ex.: "Atendimento guiado por e-mail"). Opcional; se existir, o `nome` (o nome-código) aparece pequeno embaixo. O `destaque` também aparece no card, sem precisar abrir: use o número de antes e depois.
+
+   `tldr` / `tldr_en` é o resumo de três linhas no topo do case, nesta ordem: `["problema", "o que fiz", "resultado"]`.
+
    `nome` / `nome_en` é o nome do projeto (aparece como título do card e da página; o `titulo` vira subtítulo). Opcional.
 
    `capa` é a imagem que aparece no card da página inicial (um arquivo da pasta do case). Deixe `""` para card sem imagem. Se o case está em duas colunas e quer capas diferentes, acrescente `"capa_dashboards": "outra-tela.png"`.
@@ -105,6 +109,8 @@ Suba o arquivo novo **com o mesmo nome** na mesma pasta. O GitHub substitui.
 Está tudo em `cases.js`, no bloco `"autor"`.
 
 ## Como mudar as categorias ou as cores
+
+Uma categoria com `"home": false` não vira coluna nem item da barra na página inicial (é o caso de Dashboards: os cases com dashboard ficam na coluna de Planilhas, com o selo "+ dashboard vivo"). `titulo_home` e `sub_home` trocam o título e o subtítulo da coluna só na página inicial.
 
 Categorias: bloco `"categorias"` do `cases.js`. Cores: as três variáveis `--planilhas`, `--dashboards` e `--sistemas` no topo do `style.css`. Se criar uma categoria nova, crie a variável com o mesmo nome.
 

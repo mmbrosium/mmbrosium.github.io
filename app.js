@@ -139,13 +139,14 @@
     // "Por onde começar": os três cases de entrada, em cases.js (autor.comecar)
     if ($("start") && (autor.comecar || []).length) {
       const itens = autor.comecar.map((id) => (data.cases || []).find((x) => x.id === id)).filter(Boolean);
-      $("start").innerHTML = `<span class="start-l">${lang === "en" ? "Two minutes? Start here:" : "Dois minutos? Comece por aqui:"}</span>` + itens.map((c) => `<a href="case.html?c=${encodeURIComponent(c.id)}" data-cat="${esc((c.categorias || [])[0])}">${window.ORN ? `<i class="gem" data-cat="${esc((c.categorias || [])[0])}">${ORN.gema}</i>` : ""}${esc(T(c, "nome") || T(c, "titulo"))}<small>${esc(T(c, "curto") || "")}</small></a>`).join("");
+      $("start").innerHTML = `<span class="start-l">${lang === "en" ? "Two minutes? Start here:" : "Dois minutos? Comece por aqui:"}</span>` + itens.map((c) => `<a href="case.html?c=${encodeURIComponent(c.id)}" data-cat="${esc((c.categorias || [])[0])}">${window.ORN ? `<i class="gem" data-cat="${esc((c.categorias || [])[0])}">${ORN.gema}</i>` : ""}${esc(T(c, "card") || T(c, "nome") || T(c, "titulo"))}${(() => { const g = T(c, "card") ? T(c, "nome") || "" : T(c, "curto") || ""; return g && g !== (T(c, "card") || T(c, "nome")) ? `<small>${esc(g)}</small>` : ""; })()}</a>`).join("");
       $("start").hidden = false;
     }
-    const cats = data.categorias || [];
+    const cats = (data.categorias || []).filter((k) => k.home !== false);
     $("topnav").innerHTML = `<a href="#hero" class="nav-ico" id="nav-home" title="${t("home")}" aria-label="${t("home")}">⌂</a>` + cats.map((cat) => `<a href="#cat-${esc(cat.id)}" data-cat="${esc(cat.id)}">${esc(T(cat, "titulo"))}</a>`).join("")
       + (autor.sobre === false ? "" : `<a href="sobre.html" class="nav-sobre">${t("about")}</a>`);
 
+    $("cols").style.setProperty("--n", cats.length);
     $("cols").innerHTML = cats.map((cat, ci) => {
       const itens = (data.cases || []).filter((c) => (c.categorias || []).includes(cat.id));
       let grupoAtual = "";
@@ -158,24 +159,26 @@
           : c[`ancora_${cat.id}`] ? `case.html?c=${encodeURIComponent(c.id)}&sec=${encodeURIComponent(c[`ancora_${cat.id}`])}`
           : `case.html?c=${encodeURIComponent(c.id)}`;
         const capaArq = c[`capa_${cat.id}`] || c.capa;
+        const dash = cat.id !== "dashboards" && c.link_dashboards;
         const capa = capaArq ? `<img class="capa" src="cases/${encodeURIComponent(c.id)}/${esc(capaArq)}" alt="" loading="lazy">` : "";
         return rot + `<li class="case" data-href="${esc(href)}" data-id="${esc(c.id)}" data-capa="${capaArq ? `cases/${encodeURIComponent(c.id)}/${esc(capaArq)}` : ""}" data-cat="${esc(cat.id)}">
           <button type="button" class="case-btn" aria-expanded="false">
-            <span class="t">${esc(T(c, "nome") || T(c, "curto") || T(c, "titulo"))}${gemas(c)}</span>
-            <span class="m">${T(c, "nome") ? esc(T(c, "curto") || "") + " · " : ""}${esc(T(c, "empresa") || "")}${c.periodo ? ` · ${esc(c.periodo)}` : ""}</span>
+            <span class="t">${esc(T(c, "card") || T(c, "nome") || T(c, "curto") || T(c, "titulo"))}${dash ? `<span class="tag-dash">${lang === "en" ? "+ live dashboard" : "+ dashboard vivo"}</span>` : ""}</span>
+            <span class="m">${T(c, "card") && T(c, "nome") ? esc(T(c, "nome")) + " · " : ""}${esc(T(c, "empresa") || "")}${c.periodo ? ` · ${esc(c.periodo)}` : ""}</span>
+            ${T(c, "destaque") ? `<span class="dv">${esc(T(c, "destaque"))}</span>` : ""}
             <span class="r2">${esc(T(c, "resumo") || "")}</span>
           </button>
           <div class="drawer"><div class="drawer-in">
             ${capa}
             <p class="r">${esc(T(c, "resumo") || "")}</p>
-            ${T(c, "destaque") ? `<span class="d">${esc(T(c, "destaque"))}</span>` : ""}
             <a class="go" href="${esc(href)}">${t("open")}</a>
+            ${dash ? `<a class="go go-dash" href="${esc(c.link_dashboards)}">${lang === "en" ? "Open the dashboard →" : "Abrir o dashboard →"}</a>` : ""}
           </div></div>
         </li>`;
       }).join("");
       return `<section class="col" id="cat-${esc(cat.id)}" data-cat="${esc(cat.id)}" style="--i:${ci}">
-        <div class="col-head">${T(cat, "perfil") ? `<p class="perfil">${esc(T(cat, "perfil"))}</p>` : ""}<h2>${esc(T(cat, "titulo"))}</h2>
-        <p class="sub">${esc(T(cat, "sub") || "")}</p></div>
+        <div class="col-head">${T(cat, "perfil") ? `<p class="perfil">${esc(T(cat, "perfil"))}</p>` : ""}<h2>${esc(T(cat, "titulo_home") || T(cat, "titulo"))}</h2>
+        <p class="sub">${esc(T(cat, "sub_home") || T(cat, "sub") || "")}</p></div>
         ${lis ? `<ul>${lis}</ul>` : `<p class="vazio">${t("soon")}</p>`}
       </section>`;
     }).join("");
@@ -268,7 +271,7 @@
     document.title = `Changelog · ${autor.nome || ""}`;
     const fmtD = (d) => { const [y, m, dd] = d.split("-"); return lang === "en" ? `${y}-${m}-${dd}` : `${dd}/${m}/${y}`; };
     $("log-md").innerHTML = (window.CHANGELOG || []).map((v) => `<section class="ver"><div class="vh" data-atual="${esc(t("logNow"))}">v${esc(v.versao)}<small>${esc(fmtD(v.data))}</small></div><ul>${((lang === "en" && v.itens_en) || v.itens || []).map((i) => `<li>${esc(i)}</li>`).join("")}</ul></section>`).join("");
-    if ($("topnav")) $("topnav").innerHTML = `<a href="index.html" class="nav-ico" title="${t("home")}" aria-label="${t("home")}">⌂</a>` + (data.categorias || []).map((cat) => `<a href="index.html#cat-${esc(cat.id)}" data-cat="${esc(cat.id)}">${esc(T(cat, "titulo"))}</a>`).join("") + (autor.sobre === false ? "" : `<a href="sobre.html" class="nav-sobre">${t("about")}</a>`);
+    if ($("topnav")) $("topnav").innerHTML = `<a href="index.html" class="nav-ico" title="${t("home")}" aria-label="${t("home")}">⌂</a>` + (data.categorias || []).filter((k) => k.home !== false).map((cat) => `<a href="index.html#cat-${esc(cat.id)}" data-cat="${esc(cat.id)}">${esc(T(cat, "titulo"))}</a>`).join("") + (autor.sobre === false ? "" : `<a href="sobre.html" class="nav-sobre">${t("about")}</a>`);
     return;
   }
 
@@ -405,6 +408,14 @@
   document.title = `${T(c, "nome") || T(c, "curto") || T(c, "titulo")} · ${autor.nome || ""}`;
   $("c-meta").innerHTML = `${c.empresa ? `<b>${esc(T(c, "empresa"))}</b>` : ""}${c.periodo ? ` · ${esc(c.periodo)}` : ""}${T(c, "ferramentas") ? ` · ${esc(T(c, "ferramentas"))}` : ""}${c.repo ? ` · <a href="${esc(c.repo)}" target="_blank" rel="noopener">GitHub ↗</a>` : ""}`;
   if (T(c, "destaque")) { $("c-destaque").textContent = T(c, "destaque"); $("c-destaque").hidden = false; }
+  // Resumo em três linhas: problema, o que fiz, resultado. Pra quem tem dois minutos.
+  const tl = T(c, "tldr");
+  if (Array.isArray(tl) && tl.length === 3) {
+    const rot = lang === "en" ? ["Problem", "What I did", "Result"] : ["Problema", "O que fiz", "Resultado"];
+    const box = document.createElement("dl"); box.className = "tldr";
+    box.innerHTML = tl.map((x, i) => `<dt>${rot[i]}</dt><dd>${esc(x)}</dd>`).join("");
+    $("topo").insertAdjacentElement("afterend", box);
+  }
   if (c.ficticio) { const n = document.createElement("p"); n.className = "aviso-dados"; n.textContent = lang === "en" ? "Names and figures in the screenshots are fictional, generated to reproduce the structure of the real data." : "Nomes e números nas telas são fictícios, gerados pra reproduzir a estrutura dos dados reais."; $("c-destaque").insertAdjacentElement("afterend", n); }
   // Sistema com versão de teste: botão "abrir ao vivo" no cabeçalho (abre em demo.html, com faixa e volta)
   if (c.demo) { const a = document.createElement("a"); a.className = "ao-vivo"; a.href = `demo.html?app=${encodeURIComponent(c.id)}`; a.textContent = lang === "en" ? "Open live →" : "Abrir ao vivo →"; a.title = lang === "en" ? "Test version, opens inside the portfolio" : "Versão de teste, abre dentro do portfólio"; $("c-destaque").insertAdjacentElement("afterend", a); }
