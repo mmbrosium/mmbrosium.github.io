@@ -159,11 +159,10 @@
           : c[`ancora_${cat.id}`] ? `case.html?c=${encodeURIComponent(c.id)}&sec=${encodeURIComponent(c[`ancora_${cat.id}`])}`
           : `case.html?c=${encodeURIComponent(c.id)}`;
         const capaArq = c[`capa_${cat.id}`] || c.capa;
-        const dash = cat.id !== "dashboards" && c.link_dashboards;
         const capa = capaArq ? `<img class="capa" src="cases/${encodeURIComponent(c.id)}/${esc(capaArq)}" alt="" loading="lazy">` : "";
         return rot + `<li class="case" data-href="${esc(href)}" data-id="${esc(c.id)}" data-capa="${capaArq ? `cases/${encodeURIComponent(c.id)}/${esc(capaArq)}` : ""}" data-cat="${esc(cat.id)}">
           <button type="button" class="case-btn" aria-expanded="false">
-            <span class="t">${esc(T(c, "card") || T(c, "nome") || T(c, "curto") || T(c, "titulo"))}${dash ? `<span class="tag-dash">${lang === "en" ? "+ live dashboard" : "+ dashboard vivo"}</span>` : ""}</span>
+            <span class="t">${esc(T(c, "card") || T(c, "nome") || T(c, "curto") || T(c, "titulo"))}${gemas(c)}</span>
             <span class="m">${T(c, "card") && T(c, "nome") ? esc(T(c, "nome")) + " · " : ""}${esc(T(c, "empresa") || "")}${c.periodo ? ` · ${esc(c.periodo)}` : ""}</span>
             ${T(c, "destaque") ? `<span class="dv">${esc(T(c, "destaque"))}</span>` : ""}
             <span class="r2">${esc(T(c, "resumo") || "")}</span>
@@ -172,7 +171,6 @@
             ${capa}
             <p class="r">${esc(T(c, "resumo") || "")}</p>
             <a class="go" href="${esc(href)}">${t("open")}</a>
-            ${dash ? `<a class="go go-dash" href="${esc(c.link_dashboards)}">${lang === "en" ? "Open the dashboard →" : "Abrir o dashboard →"}</a>` : ""}
           </div></div>
         </li>`;
       }).join("");

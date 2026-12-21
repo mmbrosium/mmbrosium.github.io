@@ -28,8 +28,6 @@ window.CASES = {
   "categorias": [
     {
       "id": "planilhas",
-      "titulo_home": "Planilhas e dashboards", "titulo_home_en": "Spreadsheets and dashboards",
-      "sub_home": "Google Sheets e Excel em produção, com dashboards vivos pra abrir e filtrar", "sub_home_en": "Google Sheets and Excel in production, with live dashboards to open and filter",
       "perfil": "Análise e melhoria contínua", "perfil_en": "Analysis and continuous improvement",
       "titulo": "Planilhas",
       "titulo_en": "Spreadsheets",
@@ -38,7 +36,6 @@ window.CASES = {
     },
     {
       "id": "dashboards",
-      "home": false,
       "perfil": "Análise e melhoria contínua", "perfil_en": "Analysis and continuous improvement",
       "titulo": "Dashboards",
       "titulo_en": "Dashboards",

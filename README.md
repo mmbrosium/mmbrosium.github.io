@@ -110,8 +110,6 @@ Está tudo em `cases.js`, no bloco `"autor"`.
 
 ## Como mudar as categorias ou as cores
 
-Uma categoria com `"home": false` não vira coluna nem item da barra na página inicial (é o caso de Dashboards: os cases com dashboard ficam na coluna de Planilhas, com o selo "+ dashboard vivo"). `titulo_home` e `sub_home` trocam o título e o subtítulo da coluna só na página inicial.
-
 Categorias: bloco `"categorias"` do `cases.js`. Cores: as três variáveis `--planilhas`, `--dashboards` e `--sistemas` no topo do `style.css`. Se criar uma categoria nova, crie a variável com o mesmo nome.
 
 ## Estrutura
